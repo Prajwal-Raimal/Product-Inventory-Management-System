@@ -1,5 +1,5 @@
 
-package com.ems.service;
+package com.pims.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -24,14 +24,14 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
-import com.ems.dto.request.ProductRequest;
-import com.ems.dto.response.PageResponse;
-import com.ems.dto.response.ProductResponse;
-import com.ems.entity.Product;
-import com.ems.execption.ResourceNotFoundException;
-import com.ems.mapper.ProductMapper;
-import com.ems.repository.ProductRepository;
-import com.ems.service.impl.ProductServiceImpl;
+import com.pims.dto.request.ProductRequest;
+import com.pims.dto.response.PageResponse;
+import com.pims.dto.response.ProductResponse;
+import com.pims.entity.Product;
+import com.pims.execption.ResourceNotFoundException;
+import com.pims.mapper.ProductMapper;
+import com.pims.repository.ProductRepository;
+import com.pims.service.impl.ProductServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
 class ProductServiceImplTest {
@@ -51,67 +51,61 @@ class ProductServiceImplTest {
 
 	@BeforeEach
 	void setUp() {
-
 		productRequest = new ProductRequest();
 		productRequest.setName("Dell Laptop");
 		productRequest.setCategory("Electronics");
 		productRequest.setQuantity(10L);
-		productRequest.setPrice(new BigDecimal("55000.00"));
-		productRequest.setStatus("ACTIVE");
+		productRequest.setPrice(new BigDecimal(50000.00));
+		productRequest.setStatus("Active");
 
 		product = new Product();
 		product.setId(1L);
 		product.setName("Dell Laptop");
 		product.setCategory("Electronics");
 		product.setQuantity(10L);
-		product.setPrice(new BigDecimal("55000.00"));
-		product.setStatus("ACTIVE");
+		product.setPrice(new BigDecimal(50000.00));
+		product.setStatus("Active");
 
 		productResponse = new ProductResponse();
 		productResponse.setId(1L);
 		productResponse.setName("Dell Laptop");
 		productResponse.setCategory("Electronics");
 		productResponse.setQuantity(10L);
-		productResponse.setPrice(new BigDecimal("55000.00"));
-		productResponse.setStatus("ACTIVE");
+		productResponse.setPrice(new BigDecimal(50000.00));
+		productResponse.setStatus("Active");
+
 	}
 
-	// 1. Create Product
 	@Test
-	void createProduct_shouldReturnCreatedProduct() {
-
+	void createdProduct_shouldReturnCreatedProduct() {
 		when(productMapper.toEntity(productRequest)).thenReturn(product);
-		when(productRepository.save(product)).thenReturn(product);
 		when(productMapper.toResponse(product)).thenReturn(productResponse);
+		when(productRepository.save(product)).thenReturn(product);
 
 		ProductResponse result = productService.createProduct(productRequest);
 
 		assertEquals(1L, result.getId());
 		assertEquals("Dell Laptop", result.getName());
-		assertEquals(new BigDecimal("55000.00"), result.getPrice());
+		assertEquals(new BigDecimal(50000.00), result.getPrice());
 
 		verify(productRepository, times(1)).save(product);
 	}
 
-	// 2. Get All Products
 	@Test
 	void getAllProducts_shouldReturnProductList() {
-
 		when(productRepository.findAll()).thenReturn(List.of(product));
 		when(productMapper.toResponse(product)).thenReturn(productResponse);
 
 		List<ProductResponse> result = productService.getAllProducts();
 
-		assertEquals(1, result.size());
+		assertEquals(1L, result.size());
 		assertEquals("Dell Laptop", result.get(0).getName());
 
 		verify(productRepository, times(1)).findAll();
 	}
 
-	// 3. Get Product By ID - Success
 	@Test
 	void getProductById_shouldReturnProduct() {
-
 		when(productRepository.findById(1L)).thenReturn(Optional.of(product));
 		when(productMapper.toResponse(product)).thenReturn(productResponse);
 
@@ -123,10 +117,8 @@ class ProductServiceImplTest {
 		verify(productRepository).findById(1L);
 	}
 
-	// 4. Get Product By ID - Not Found
 	@Test
 	void getProductById_shouldThrowExceptionWhenProductNotFound() {
-
 		when(productRepository.findById(100L)).thenReturn(Optional.empty());
 
 		assertThrows(ResourceNotFoundException.class, () -> productService.getProductById(100L));
@@ -134,11 +126,9 @@ class ProductServiceImplTest {
 		verify(productRepository).findById(100L);
 	}
 
-	// 5. Update Product
 	@Test
 	void updateProductById_shouldUpdateProduct() {
-
-		productRequest.setName("HP Laptop");
+		productRequest.setName("Hp Laptop");
 
 		when(productRepository.findById(1L)).thenReturn(Optional.of(product));
 		when(productRepository.save(any(Product.class))).thenReturn(product);
@@ -146,16 +136,14 @@ class ProductServiceImplTest {
 
 		ProductResponse result = productService.updateProductById(1L, productRequest);
 
-		assertEquals("HP Laptop", product.getName());
+		assertEquals("Hp Laptop", product.getName());
 
 		verify(productRepository).findById(1L);
 		verify(productRepository).save(product);
 	}
 
-	// 6. Update Product - Not Found
 	@Test
 	void updateProductById_shouldThrowExceptionWhenProductNotFound() {
-
 		when(productRepository.findById(100L)).thenReturn(Optional.empty());
 
 		assertThrows(ResourceNotFoundException.class, () -> productService.updateProductById(100L, productRequest));
@@ -163,10 +151,8 @@ class ProductServiceImplTest {
 		verify(productRepository, never()).save(any(Product.class));
 	}
 
-	// 7. Delete Product
 	@Test
 	void deleteProductById_shouldDeleteProduct() {
-
 		when(productRepository.findById(1L)).thenReturn(Optional.of(product));
 
 		productService.deleteProductById(1L);
@@ -175,10 +161,8 @@ class ProductServiceImplTest {
 		verify(productRepository).delete(product);
 	}
 
-	// 8. Delete Product - Not Found
 	@Test
-	void deleteProductById_shouldThrowExceptionWhenProductNotFound() {
-
+	void deleteProductById_shouldThrowExceptioWhenProductNotFound() {
 		when(productRepository.findById(100L)).thenReturn(Optional.empty());
 
 		assertThrows(ResourceNotFoundException.class, () -> productService.deleteProductById(100L));
@@ -232,7 +216,7 @@ class ProductServiceImplTest {
 	@Test
 	void getProductByPrice_shouldReturnMatchingProducts() {
 
-		BigDecimal price = new BigDecimal("55000.00");
+		BigDecimal price = new BigDecimal("50000.00");
 
 		when(productRepository.findByPrice(price)).thenReturn(List.of(product));
 
@@ -324,4 +308,5 @@ class ProductServiceImplTest {
 
 		verify(productRepository).findAll(any(Pageable.class));
 	}
+
 }

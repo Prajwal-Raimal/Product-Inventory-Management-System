@@ -1,5 +1,4 @@
-
-package com.ems.service.impl;
+package com.pims.service.impl;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,14 +10,14 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ems.dto.request.ProductRequest;
-import com.ems.dto.response.PageResponse;
-import com.ems.dto.response.ProductResponse;
-import com.ems.entity.Product;
-import com.ems.execption.ResourceNotFoundException;
-import com.ems.mapper.ProductMapper;
-import com.ems.repository.ProductRepository;
-import com.ems.service.ProductService;
+import com.pims.dto.request.ProductRequest;
+import com.pims.dto.response.PageResponse;
+import com.pims.dto.response.ProductResponse;
+import com.pims.entity.Product;
+import com.pims.execption.ResourceNotFoundException;
+import com.pims.mapper.ProductMapper;
+import com.pims.repository.ProductRepository;
+import com.pims.service.ProductService;
 
 @Service
 public class ProductServiceImpl implements ProductService {

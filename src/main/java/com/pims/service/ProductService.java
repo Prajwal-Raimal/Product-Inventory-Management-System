@@ -1,11 +1,11 @@
-package com.ems.service;
+package com.pims.service;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-import com.ems.dto.request.ProductRequest;
-import com.ems.dto.response.PageResponse;
-import com.ems.dto.response.ProductResponse;
+import com.pims.dto.request.ProductRequest;
+import com.pims.dto.response.PageResponse;
+import com.pims.dto.response.ProductResponse;
 
 public interface ProductService {
 
@@ -30,7 +30,6 @@ public interface ProductService {
 	List<ProductResponse> getProductByStatus(String status);
 
 	List<ProductResponse> getAllProductsBySorting(String sortBy, String direction);
-
 
 	PageResponse<ProductResponse> getAllProductsByPagination(int page, int size);
 

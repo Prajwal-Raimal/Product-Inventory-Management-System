@@ -1,5 +1,5 @@
 
-package com.ems.controller;
+package com.pims.controller;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -24,10 +24,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.ems.dto.request.ProductRequest;
-import com.ems.dto.response.PageResponse;
-import com.ems.dto.response.ProductResponse;
-import com.ems.service.ProductService;
+import com.pims.dto.request.ProductRequest;
+import com.pims.dto.response.PageResponse;
+import com.pims.dto.response.ProductResponse;
+import com.pims.service.ProductService;
 
 import tools.jackson.databind.ObjectMapper;
 

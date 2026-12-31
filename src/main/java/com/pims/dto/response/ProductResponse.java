@@ -1,4 +1,4 @@
-package com.ems.dto.response;
+package com.pims.dto.response;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

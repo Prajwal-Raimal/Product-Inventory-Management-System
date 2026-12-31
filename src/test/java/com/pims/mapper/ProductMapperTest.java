@@ -1,5 +1,5 @@
 
-package com.ems.mapper;
+package com.pims.mapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -9,9 +9,9 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.ems.dto.request.ProductRequest;
-import com.ems.dto.response.ProductResponse;
-import com.ems.entity.Product;
+import com.pims.dto.request.ProductRequest;
+import com.pims.dto.response.ProductResponse;
+import com.pims.entity.Product;
 
 class ProductMapperTest {
 

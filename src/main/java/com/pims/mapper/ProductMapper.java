@@ -1,11 +1,10 @@
-
-package com.ems.mapper;
+package com.pims.mapper;
 
 import org.springframework.stereotype.Component;
 
-import com.ems.dto.request.ProductRequest;
-import com.ems.dto.response.ProductResponse;
-import com.ems.entity.Product;
+import com.pims.dto.request.ProductRequest;
+import com.pims.dto.response.ProductResponse;
+import com.pims.entity.Product;
 
 @Component
 public class ProductMapper {

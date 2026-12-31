@@ -1,5 +1,5 @@
 
-package com.ems.exception;
+package com.pims.exception;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -11,11 +11,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.mock.web.MockHttpServletRequest;
 
-import com.ems.execption.BadRequestException;
-import com.ems.execption.DuplicateResponseException;
-import com.ems.execption.ErrorResponse;
-import com.ems.execption.GlobalExceptionHandler;
-import com.ems.execption.ResourceNotFoundException;
+import com.pims.execption.BadRequestException;
+import com.pims.execption.DuplicateResponseException;
+import com.pims.execption.ErrorResponse;
+import com.pims.execption.GlobalExceptionHandler;
+import com.pims.execption.ResourceNotFoundException;
 
 import jakarta.servlet.http.HttpServletRequest;
 

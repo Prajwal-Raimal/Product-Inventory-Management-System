@@ -1,4 +1,4 @@
-package com.ems.dto.request;
+package com.pims.dto.request;
 
 import java.math.BigDecimal;
 

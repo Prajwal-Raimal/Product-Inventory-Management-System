@@ -1,5 +1,5 @@
 
-package com.ems.repository;
+package com.pims.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -16,7 +16,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.test.context.ActiveProfiles;
 
-import com.ems.entity.Product;
+import com.pims.entity.Product;
 
 @DataJpaTest
 @ActiveProfiles("test")

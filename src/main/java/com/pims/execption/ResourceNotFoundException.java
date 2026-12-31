@@ -1,10 +1,9 @@
-package com.ems.execption;
+package com.pims.execption;
 
-public class ResourceNotFoundException extends RuntimeException{
+public class ResourceNotFoundException extends RuntimeException {
 
 	public ResourceNotFoundException(String message) {
 		super(message);
 	}
 
-	
 }

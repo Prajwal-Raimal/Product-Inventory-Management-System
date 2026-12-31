@@ -1,5 +1,5 @@
 
-package com.ems.integration;
+package com.pims.integration;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -18,7 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-import com.ems.repository.ProductRepository;
+import com.pims.repository.ProductRepository;
 import com.jayway.jsonpath.JsonPath;
 
 @SpringBootTest
